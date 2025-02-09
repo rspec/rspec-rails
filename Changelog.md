@@ -35,6 +35,7 @@ Bug Fixes:
 * Fix `have_performed_job` and `have_been_peformed` passing when negated but
   multple jobs runs. (Basil K Aji, rspec/rspec-rails#2961)
 * Fix error message for negated job matchers. (Jon Rowe, rspec/rspec-rails#2961)
+* Fix `show_helper` in scaffold generator to support types. (Rick Selby, rspec/rspec-rails#2833)
 
 ### 8.1.0 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.5...v8.1.0)
