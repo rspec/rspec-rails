@@ -113,5 +113,8 @@ jobs:
       - run: script/update_rubygems_and_install_bundler
       - run: script/clone_all_rspec_repos
       - run: script/bundle
-      - run: script/run_build
-        continue-on-error: ${{ matrix.allow_failure || false }}
+      - run: |
+          for i in $(seq 15); do
+            echo "=== iteration $i"
+            bin/cucumber features/system_specs/system_specs.feature:100 --format progress || true
+          done

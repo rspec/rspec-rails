@@ -161,6 +161,8 @@ append_to_file 'spec/rails_helper.rb', <<-EOT.gsub(/^ +\|/, '')
   |end
 EOT
 
+append_to_file 'spec/rails_helper.rb', "require '#{File.join(DEFAULT_SOURCE_PATH, 'exit_timing.rb')}'\n"
+
 # Warnings are too noisy in the sample apps
 gsub_file 'spec/spec_helper.rb',
           'config.warnings = true',

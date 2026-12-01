@@ -6,11 +6,19 @@ module ArubaExt
     exec_cmd = cmd =~ /^rspec/ ? "bin/#{cmd}" : cmd
 
     unset_bundler_env_vars
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     # Ensure the correct Gemfile and binstubs are found
     in_current_directory do
       with_unbundled_env do
         super(exec_cmd, opts)
       end
+    end
+    timings = last_command_started.stderr.lines.grep(/\[exit-timing\]/)
+    unless timings.empty?
+      elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+      $stdout.puts "\n[exit-timing] #{exec_cmd}: #{'%.3f' % elapsed}s wall, " \
+                   "exit status #{last_command_started.exit_status.inspect}"
+      $stdout.puts timings
     end
   end
 
@@ -40,7 +48,7 @@ Aruba.configure do |config|
   if defined?(RUBY_ENGINE) && RUBY_ENGINE == 'truffleruby'
     config.exit_timeout = 120
   else
-    config.exit_timeout = 30
+    config.exit_timeout = 10
   end
 end
 
