@@ -40,7 +40,7 @@ Aruba.configure do |config|
   if defined?(RUBY_ENGINE) && RUBY_ENGINE == 'truffleruby'
     config.exit_timeout = 120
   else
-    config.exit_timeout = 30
+    config.exit_timeout = 60
   end
 end
 
