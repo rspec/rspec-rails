@@ -114,9 +114,15 @@ jobs:
       - run: script/clone_all_rspec_repos
       - run: script/bundle
       - run: |
-          for i in $(seq 16); do
-            rm -rf ~/.cache/selenium
-            if [ $((i % 2)) -eq 0 ]; then export SE_CHROMEDRIVER=$CHROMEWEBDRIVER/chromedriver; else unset SE_CHROMEDRIVER; fi
-            echo "=== iteration $i SE_CHROMEDRIVER=${SE_CHROMEDRIVER:-}"
+          bin/rake generate:app generate:stuff
+          if [ $(( ${{ strategy.job-index }} % 2 )) -eq 0 ]; then
+            echo "=== warm-up: read Chrome files"
+            time find /opt/google/chrome -type f -exec cat {} + > /dev/null
+          else
+            echo "=== warm-up: launch Chrome"
+            time google-chrome --headless --disable-gpu --dump-dom about:blank > /dev/null
+          fi
+          for i in $(seq 5); do
+            echo "=== iteration $i"
             bin/cucumber features/system_specs/system_specs.feature:100 --format progress || true
           done
