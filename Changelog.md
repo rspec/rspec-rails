@@ -8,6 +8,8 @@ Enhancements:
   (robin11030o, rspec/rspec-rails#2952)
 * Speed up the `rails stats` initializer by discovering the spec subdirectories directly, rather
   than enumerating every spec file in `spec/`. (Connor Shea, rspec/rspec-rails#2914)
+* Add file_fixture_upload alias to fixture_file_upload following how Rails
+  does this. (Alex Robbin, rspec/rspec-rails#2945)
 
 Bug Fixes:
 
