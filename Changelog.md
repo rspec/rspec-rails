@@ -4,6 +4,8 @@
 Enhancements:
 
 * Officially support Rails 8.2.
+* Add file_fixture_upload alias to fixture_file_upload following how Rails
+  does this. (Alex Robbin, rspec/rspec-rails#2945)
 
 Bug Fixes:
 
