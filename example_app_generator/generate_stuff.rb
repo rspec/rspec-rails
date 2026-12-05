@@ -148,19 +148,6 @@ end
 gsub_file 'spec/spec_helper.rb', /^=(begin|end)/, ''
 gsub_file 'spec/rails_helper.rb', /^# Rails\.root\.glob\('spec.support/, "Rails.root.glob('spec/support"
 
-# Capybara 3.40.0 resets Chrome sessions with a CDP call that Chrome 158 rejects,
-# see teamcapybara/capybara#2865. Use its generic Selenium reset until it's fixed.
-append_to_file 'spec/rails_helper.rb', <<-EOT.gsub(/^ +\|/, '')
-  |
-  |if defined?(Capybara::Selenium::Driver::ChromeDriver)
-  |  Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
-  |    def reset!
-  |      Capybara::Selenium::Driver.instance_method(:reset!).bind_call(self)
-  |    end
-  |  end)
-  |end
-EOT
-
 # Warnings are too noisy in the sample apps
 gsub_file 'spec/spec_helper.rb',
           'config.warnings = true',
