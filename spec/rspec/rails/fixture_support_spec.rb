@@ -71,21 +71,21 @@ module RSpec::Rails
     end
 
     context "with use_active_record set to false" do
-      it "does not support fixture_path/fixture_paths" do
-        allow(RSpec.configuration).to receive(:use_active_record) { false }
-        group = RSpec::Core::ExampleGroup.describe do
+      let(:group) do
+        RSpec::Core::ExampleGroup.describe do
           include FixtureSupport
         end
+      end
 
+      before do
+        allow(RSpec.configuration).to receive(:use_active_record) { false }
+      end
+
+      it "does not support fixture_path/fixture_paths" do
         expect(group).not_to respond_to(:fixture_paths)
       end
 
       it "does not include ActiveRecord::TestFixtures" do
-        allow(RSpec.configuration).to receive(:use_active_record) { false }
-        group = RSpec::Core::ExampleGroup.describe do
-          include FixtureSupport
-        end
-
         expect(group).not_to include(ActiveRecord::TestFixtures)
       end
     end
