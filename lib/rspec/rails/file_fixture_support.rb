@@ -15,7 +15,7 @@ module RSpec
       end
 
       def self.expanded_fixture_path
-        File.expand_path(RSpec.configuration.file_fixture_path, ::Rails.root)
+        File.expand_path(RSpec.configuration.file_fixture_path)
       end
     end
   end

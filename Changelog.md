@@ -13,7 +13,7 @@ Bug Fixes:
   (Saïd M., rspec/rspec-rails#2927)
 * Ensure templates are nullified in Rails 8.2 when added via a string view path.
   (Phil Pirozhkov, rspec/rspec-rails#2927)
-* Expand `file_fixture_path` against `Rails.root`. (Hammad Khan, rspec/rspec-rails#2682)
+* Expand `file_fixture_path` to an absolute path. (Hammad Khan, rspec/rspec-rails#2682)
 
 ### 8.1.0 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.5...v8.1.0)
