@@ -16,7 +16,7 @@ Bug Fixes:
 Enhancements:
 
 * Officially support Rails 8.1, there are no changes to the behaviour of Rails 8.1 from rspec-rails 8.0.x
-  this release fulfils our versioning strategy and kepts CI up to date.
+  this release fulfils our versioning strategy and keeps CI up to date.
 
 Bug Fixes:
 
