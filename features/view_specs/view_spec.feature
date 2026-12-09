@@ -313,3 +313,22 @@ Feature: View specs
       """
     When I run `rspec spec/views`
     Then the examples should all pass
+
+  Scenario: View specs use `extra_params` when generating URLs in the template
+    Given a file named "spec/views/widgets/show.html.erb_spec.rb" with:
+    """ruby
+      require "rails_helper"
+
+      RSpec.describe "widgets/show" , type: :view do
+        it "builds a link that relies on the :id path parameter" do
+          stub_template "widgets/show.html.erb" => "<%= link_to 'Permalink', widget_path %>"
+          controller.extra_params = { :id => 1 }
+
+          render
+
+          expect(rendered).to include('href="/widgets/1"')
+        end
+      end
+      """
+    When I run `rspec spec/views`
+    Then the examples should all pass
