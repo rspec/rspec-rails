@@ -206,11 +206,7 @@ module RSpec
       def route_defined?(routes, method)
         return false if routes.nil?
 
-        if routes.named_routes.respond_to?(:route_defined?)
-          routes.named_routes.route_defined?(method)
-        else
-          routes.named_routes.helpers.include?(method)
-        end
+        routes.named_routes.route_defined?(method)
       end
     end
   end

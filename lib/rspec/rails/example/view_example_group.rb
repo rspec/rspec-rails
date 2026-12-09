@@ -126,11 +126,7 @@ module RSpec
       private
 
         def _default_render_options
-          formats = if ActionView::Template::Types.respond_to?(:symbols)
-                      ActionView::Template::Types.symbols
-                    else
-                      [:html, :text, :js, :css, :xml, :json].map(&:to_s)
-                    end.map { |x| Regexp.escape(x) }.join("|")
+          formats = ActionView::Template::Types.symbols.join("|")
 
           handlers = ActionView::Template::Handlers.extensions.map { |x| Regexp.escape(x) }.join("|")
           locales = "[a-z]{2}(?:-[A-Z]{2})?"

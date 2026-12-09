@@ -127,9 +127,7 @@ module RSpec
 
         attr_reader :driver
 
-        if ActionDispatch::SystemTesting::Server.respond_to?(:silence_puma=)
-          ActionDispatch::SystemTesting::Server.silence_puma = true
-        end
+        ActionDispatch::SystemTesting::Server.silence_puma = true
 
         def initialize(*args, &blk)
           super(*args, &blk)
