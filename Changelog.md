@@ -13,6 +13,8 @@ Bug Fixes:
   (Saïd M., rspec/rspec-rails#2927)
 * Ensure templates are nullified in Rails 8.2 when added via a string view path.
   (Phil Pirozhkov, rspec/rspec-rails#2927)
+* Use `extra_params` from view specs as path parameters when generating URLs.
+  (Alan Machado, rspec/rspec-rails#2949)
 
 ### 8.1.0 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.5...v8.1.0)
