@@ -8,7 +8,7 @@ Feature: Feature specs
   `config.infer_spec_type_from_file_location!` by placing them in
   `spec/features`.
 
-  Feature specs require the [Capybara](https://github.com/teamcapybara/capybara) gem, version 2.13.0 or later.
+  Feature specs require the [Capybara](https://github.com/teamcapybara/capybara) gem, version 3.26 or later.
   Refer to the [capybara API documentation](https://rubydoc.info/github/teamcapybara/capybara/master) for more information on the methods and matchers that can be
   used in feature specs. Capybara is intended to simulate browser requests with HTTP. It will primarily send HTML content.
 

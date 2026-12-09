@@ -14,7 +14,7 @@ RSpec.describe "<%= ns_table_name %>/new", <%= type_metatag(:view) %> do
 
     assert_select "form[action=?][method=?]", <%= index_helper %>_path, "post" do
 <% for attribute in output_attributes -%>
-      <%- name = attribute.respond_to?(:column_name) ? attribute.column_name : attribute.name %>
+      <%- name = attribute.column_name %>
       assert_select "<%= attribute.input_type -%>[name=?]", "<%= ns_file_name %>[<%= name %>]"
 <% end -%>
     end

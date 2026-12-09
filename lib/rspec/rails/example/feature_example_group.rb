@@ -44,7 +44,7 @@ unless RSpec.respond_to?(:feature)
     type: :feature,
     skip: <<-EOT.squish
       Feature specs require the Capybara (https://github.com/teamcapybara/capybara)
-      gem, version 2.13.0 or later.
+      gem, version 3.26 or later.
     EOT
   }
 
