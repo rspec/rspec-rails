@@ -37,9 +37,8 @@ Feature: System specs
 
   When a system spec running in a browser fails, Rails saves a screenshot of
   the page to `tmp/screenshots` (or `Capybara.save_path`) and prints its path,
-  as it would in a system test. To turn this off, override Rails'
-  `take_failed_screenshot` helper for your system specs, for example in
-  `spec/rails_helper.rb`:
+  To turn this off, override Rails' `take_failed_screenshot` helper for your system
+  specs, in `spec/rails_helper.rb`:
 
   ```ruby
   module DisableFailureScreenshots
