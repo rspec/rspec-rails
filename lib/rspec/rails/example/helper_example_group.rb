@@ -10,11 +10,39 @@ module RSpec
       include ActionView::TestCase::Behavior
       include RSpec::Rails::ViewAssigns
 
-      # @private
+      # Class-level DSL for helper specs.
       module ClassMethods
+        # @private
         def determine_constant_from_test_name(_ignore)
           described_class if yield(described_class)
         end
+
+        # Specifies the routeset that will be used for the example group. This
+        # is most useful when testing Rails engines.
+        #
+        # @example
+        #     describe MyEngine::WidgetsHelper do
+        #       routes { MyEngine::Engine.routes }
+        #
+        #       # ...
+        #     end
+        def routes
+          before do
+            self.routes = yield
+          end
+        end
+      end
+
+      # @!attribute [r]
+      # Returns the Rails routes used for the spec.
+      attr_reader :routes
+
+      # @private
+      #
+      # RSpec Rails uses this to make Rails routes easily available to specs.
+      def routes=(routes)
+        @routes = routes
+        controller.class.include(routes.url_helpers)
       end
 
       # Returns an instance of ActionView::Base with the helper being specified
