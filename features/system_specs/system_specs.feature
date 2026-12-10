@@ -35,6 +35,23 @@ Feature: System specs
   end
   ```
 
+  When a system spec running in a browser fails, Rails saves a screenshot of
+  the page to `tmp/screenshots` (or `Capybara.save_path`) and prints its path,
+  To turn this off, override Rails' `take_failed_screenshot` helper for your system
+  specs, in `spec/rails_helper.rb`:
+
+  ```ruby
+  module DisableFailureScreenshots
+    def take_failed_screenshot
+      false
+    end
+  end
+
+  RSpec.configure do |config|
+    config.include DisableFailureScreenshots, type: :system
+  end
+  ```
+
   System specs run in a transaction. So unlike feature specs with
   javascript, you do not need [DatabaseCleaner](https://github.com/DatabaseCleaner/database_cleaner).
 
