@@ -1,16 +1,5 @@
 version_file = File.expand_path("../.rails-version", __FILE__)
 
-# This is required for Ruby 3.1, because in Ruby 3.1 these gems were moved to
-# bundled gems from default gems. This issue was fixed in Rails Rails 7.0.1.
-# Discussion can be found here - https://github.com/mikel/mail/pull/1439
-def add_net_gems_dependency
-  if RUBY_VERSION >= '3.1'
-    gem 'net-smtp', require: false
-    gem 'net-imap', require: false
-    gem 'net-pop', require: false
-  end
-end
-
 def add_sqlite3_gem_dependency(rails_version)
   # sqlite3 is an optional, unspecified, dependency and Rails 8.0 only supports `~> 2.0`
   if rails_version.to_f >= 8
