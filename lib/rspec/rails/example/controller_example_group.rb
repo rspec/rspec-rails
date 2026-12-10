@@ -169,14 +169,13 @@ module RSpec
 
       # If method is a named_route, delegates to the RouteSet associated with
       # this controller.
-      def method_missing(method, *args, &block)
+      def method_missing(method, ...)
         if route_available?(method)
-          controller.send(method, *args, &block)
+          controller.send(method, ...)
         else
           super
         end
       end
-      ruby2_keywords :method_missing if respond_to?(:ruby2_keywords, true)
 
       included do
         subject { controller }
