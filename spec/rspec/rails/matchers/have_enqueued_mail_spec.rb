@@ -24,22 +24,20 @@ if RSpec::Rails::FeatureCheck.has_active_job?
     def perform; end
   end
 
-  if RSpec::Rails::FeatureCheck.has_action_mailer_unified_delivery?
-    class UnifiedMailer < ActionMailer::Base
-      self.delivery_job = ActionMailer::MailDeliveryJob
+  class UnifiedMailer < ActionMailer::Base
+    self.delivery_job = ActionMailer::MailDeliveryJob
 
-      def test_email; end
-      def email_with_args(arg1, arg2); end
-    end
+    def test_email; end
+    def email_with_args(arg1, arg2); end
+  end
 
-    class DeliveryJobSubClass < ActionMailer::MailDeliveryJob
-    end
+  class DeliveryJobSubClass < ActionMailer::MailDeliveryJob
+  end
 
-    class UnifiedMailerWithDeliveryJobSubClass < ActionMailer::Base
-      self.delivery_job = DeliveryJobSubClass
+  class UnifiedMailerWithDeliveryJobSubClass < ActionMailer::Base
+    self.delivery_job = DeliveryJobSubClass
 
-      def test_email; end
-    end
+    def test_email; end
   end
 end
 
@@ -401,46 +399,7 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
       }
     end
 
-    context 'when parameterized' do
-      before do
-        unless RSpec::Rails::FeatureCheck.has_action_mailer_parameterized?
-          skip "This version of Rails does not support parameterized mailers"
-        end
-      end
-
-      it "passes when mailer is parameterized" do
-        expect {
-          TestMailer.with('foo' => 'bar').test_email.deliver_later
-        }.to have_enqueued_mail(TestMailer, :test_email)
-      end
-
-      it "passes when mixing parameterized and non-parameterized emails" do
-        expect {
-          TestMailer.with('foo' => 'bar').test_email.deliver_later
-          TestMailer.email_with_args(1, 2).deliver_later
-        }.to have_enqueued_mail(TestMailer, :test_email).and have_enqueued_mail(TestMailer, :email_with_args)
-      end
-
-      it "passes with provided argument matchers" do
-        expect {
-          TestMailer.with('foo' => 'bar').test_email.deliver_later
-        }.to have_enqueued_mail(TestMailer, :test_email).with('foo' => 'bar')
-
-        expect {
-          TestMailer.with('foo' => 'bar').email_with_args(1, 2).deliver_later
-        }.to have_enqueued_mail(TestMailer, :email_with_args).with({ 'foo' => 'bar' }, 1, 2)
-      end
-
-      it "fails if the arguments do not match the mailer method's signature" do
-        expect {
-          expect {
-            TestMailer.with('foo' => 'bar').email_with_args(1).deliver_later
-          }.to have_enqueued_mail(TestMailer, :email_with_args).with({ 'foo' => 'bar' }, 1)
-        }.to raise_error(/Incorrect arguments passed to TestMailer: Wrong number of arguments/)
-      end
-    end
-
-    context 'mailer job is unified', skip: !RSpec::Rails::FeatureCheck.has_action_mailer_unified_delivery? do
+    context 'mailer job is unified' do
       it "passes when mailer is parameterized" do
         expect {
           UnifiedMailer.with('foo' => 'bar').test_email.deliver_later
