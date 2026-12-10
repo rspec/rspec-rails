@@ -35,10 +35,6 @@ module RSpec
         has_action_mailer? && defined?(::ActionMailer::MailDeliveryJob)
       end
 
-      def has_action_mailer_legacy_delivery_job?
-        defined?(ActionMailer::DeliveryJob)
-      end
-
       def has_action_mailbox?
         defined?(::ActionMailbox)
       end

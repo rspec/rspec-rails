@@ -73,7 +73,7 @@ module RSpec
         end
 
         def job_matches?(job)
-          legacy_mail?(job) || parameterized_mail?(job) || unified_mail?(job)
+          parameterized_mail?(job) || unified_mail?(job)
         end
 
         def arguments_match?(job)
@@ -187,10 +187,6 @@ module RSpec
           end
 
           mailer_args
-        end
-
-        def legacy_mail?(job)
-          RSpec::Rails::FeatureCheck.has_action_mailer_legacy_delivery_job? && job[:job] <= ActionMailer::DeliveryJob
         end
 
         def parameterized_mail?(job)
