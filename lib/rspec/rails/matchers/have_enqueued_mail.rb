@@ -73,7 +73,7 @@ module RSpec
         end
 
         def job_matches?(job)
-          legacy_mail?(job) || parameterized_mail?(job) || unified_mail?(job)
+          job[:job] <= ActionMailer::MailDeliveryJob
         end
 
         def arguments_match?(job)
@@ -180,25 +180,11 @@ module RSpec
           args = deserialize_arguments(job)
           mailer_args = args - base_mailer_args
 
-          if parameterized_mail?(job)
-            mailer_args = mailer_args[1..] # ignore parameterized params
-          elsif mailer_args.last.is_a?(Hash) && mailer_args.last.key?(:args)
+          if mailer_args.last.is_a?(Hash) && mailer_args.last.key?(:args)
             mailer_args = args.last[:args]
           end
 
           mailer_args
-        end
-
-        def legacy_mail?(job)
-          RSpec::Rails::FeatureCheck.has_action_mailer_legacy_delivery_job? && job[:job] <= ActionMailer::DeliveryJob
-        end
-
-        def parameterized_mail?(job)
-          RSpec::Rails::FeatureCheck.has_action_mailer_parameterized? && job[:job] <= ActionMailer::Parameterized::DeliveryJob
-        end
-
-        def unified_mail?(job)
-          RSpec::Rails::FeatureCheck.has_action_mailer_unified_delivery? && job[:job] <= ActionMailer::MailDeliveryJob
         end
       end
 
