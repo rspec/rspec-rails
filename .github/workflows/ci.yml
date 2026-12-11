@@ -49,6 +49,13 @@ jobs:
              RSPEC_VERSION: '~> 4.0.0.beta1'
              MAINTENANCE_BRANCH: 'main'
 
+         # Edge Ruby
+         - ruby: '4.1.0-preview2'
+           env:
+             RAILS_VERSION: '~> 8.1.0'
+             RSPEC_VERSION: '~> 4.0.0.beta1'
+             MAINTENANCE_BRANCH: 'main'
+
          # Edge Rails (?) builds >= 3.1
          - ruby: '4.0'
            env:
