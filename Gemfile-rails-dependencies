@@ -38,7 +38,7 @@ when nil, false, ""
     gem 'sqlite3', '~> 1.7', platforms: [:ruby]
   end
 
-  # JSON 3.x.x is a breaking change, needs Rails support.
+  # JSON 3.x.x is only supported on Rails 8.1.4+
   gem "json", "< 3"
 
   gem 'activerecord-jdbcsqlite3-adapter', platforms: [:jruby]
@@ -46,8 +46,12 @@ when nil, false, ""
 else
   version_number = version.split(' ').last
 
-  # JSON 3.x.x is a breaking change, needs Rails support.
-  gem "json", "< 3"
+  # JSON 3.x.x is only supported on Rails 8.1.4+
+  if version.to_f >= 8.1
+    gem 'json'
+  else
+    gem 'json', '< 3'
+  end
 
   gem "rails", version
   gem 'activerecord-jdbcsqlite3-adapter', platforms: [:jruby]
