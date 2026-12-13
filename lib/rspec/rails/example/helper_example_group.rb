@@ -12,11 +12,6 @@ module RSpec
 
       # Class-level DSL for helper specs.
       module ClassMethods
-        # @private
-        def determine_constant_from_test_name(_ignore)
-          described_class if yield(described_class)
-        end
-
         # Specifies the routeset that will be used for the example group. This
         # is most useful when testing Rails engines.
         #
@@ -31,19 +26,17 @@ module RSpec
             self.routes = yield
           end
         end
+
+        private
+
+        def determine_constant_from_test_name(_ignore)
+          described_class if yield(described_class)
+        end
       end
 
       # @!attribute [r]
       # Returns the Rails routes used for the spec.
       attr_reader :routes
-
-      # @private
-      #
-      # RSpec Rails uses this to make Rails routes easily available to specs.
-      def routes=(routes)
-        @routes = routes
-        controller.class.include(routes.url_helpers)
-      end
 
       # Returns an instance of ActionView::Base with the helper being specified
       # mixed in, along with any of the built-in rails helpers.
@@ -55,6 +48,12 @@ module RSpec
       end
 
     private
+
+      # RSpec Rails uses this to make Rails routes easily available to specs.
+      def routes=(routes)
+        @routes = routes
+        controller.class.include(routes.url_helpers)
+      end
 
       def _controller_path(example)
         example.example_group.described_class.to_s.sub(/Helper/, '').underscore
