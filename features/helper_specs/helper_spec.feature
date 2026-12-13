@@ -120,3 +120,40 @@ Feature: Helper specs
       """
     When I run `rspec spec/helpers/widgets_helper_spec.rb`
     Then the examples should all pass
+
+  Scenario: Engine url helpers are available when the engine routes are specified
+    Given a file named "spec/helpers/my_engine/widgets_helper_spec.rb" with:
+      """ruby
+      require "rails_helper"
+
+      # A very simple Rails engine
+      module MyEngine
+        class Engine < ::Rails::Engine
+          isolate_namespace MyEngine
+        end
+
+        Engine.routes.draw do
+          resources :widgets, :only => [:show]
+        end
+
+        module WidgetsHelper
+          def link_to_widget(widget)
+            link_to(widget.name, widget_path(widget))
+          end
+        end
+      end
+
+      RSpec.describe MyEngine::WidgetsHelper, type: :helper do
+        routes { MyEngine::Engine.routes }
+
+        describe "#link_to_widget" do
+          it "links to a widget using the engine routes" do
+            widget = Widget.create!(:name => "This Widget")
+            expect(helper.link_to_widget(widget)).to include("This Widget")
+            expect(helper.link_to_widget(widget)).to include(widget_path(widget))
+          end
+        end
+      end
+      """
+    When I run `rspec spec/helpers/my_engine/widgets_helper_spec.rb`
+    Then the examples should all pass

@@ -54,6 +54,33 @@ module RSpec::Rails
         expect(group.new.helper).to be_kind_of(ApplicationHelper)
       end
     end
+
+    describe "routes" do
+      let(:engine_routes) do
+        ActionDispatch::Routing::RouteSet.new.tap do |routes|
+          routes.draw { resources :widgets }
+        end
+      end
+
+      it "makes the url helpers of the given routes available to the helper" do
+        engine_routes = self.engine_routes
+        group = RSpec::Core::ExampleGroup.describe FoosHelper do
+          include HelperExampleGroup
+
+          routes { engine_routes }
+
+          it "uses the given routes" do
+            expect(routes).to eq(engine_routes)
+            expect(helper.widgets_path).to eq("/widgets")
+            expect(helper.url_for(controller: "widgets", action: "index", only_path: true)).to eq("/widgets")
+          end
+        end
+
+        result = group.run(failure_reporter)
+        expect(failure_reporter.exceptions).to eq []
+        expect(result).to be true
+      end
+    end
   end
 
   RSpec.describe HelperExampleGroup::ClassMethods do

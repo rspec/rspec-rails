@@ -4,6 +4,8 @@
 Enhancements:
 
 * Officially support Rails 8.2.
+* Support `routes` in helper specs, e.g. to use a Rails engine's routes.
+  (robin11030o, rspec/rspec-rails#2952)
 
 Bug Fixes:
 
