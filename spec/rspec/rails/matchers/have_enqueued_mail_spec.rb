@@ -442,11 +442,20 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
       end
 
       it "fails when keyword arguments do not match" do
+        actual_hash = RUBY_VERSION < "3.4" ? "{:record=>1}" : "{record: 1}"
+
         expect {
           expect {
             UnifiedMailer.email_with_kwargs(record: 1).deliver_later
           }.to have_enqueued_mail(UnifiedMailer, :email_with_kwargs).with(record: 2)
-        }.to fail_with(/expected to enqueue UnifiedMailer.email_with_kwargs.*with \[\{record: 1\}\]/m)
+        }.to fail_with(
+          a_string_including(
+            "expected to enqueue UnifiedMailer.email_with_kwargs",
+            "but enqueued 0",
+            "Queued deliveries:",
+            "UnifiedMailer.email_with_kwargs with [#{actual_hash}]"
+          )
+        )
       end
 
       it "matches positional and keyword arguments" do
