@@ -29,6 +29,8 @@ if RSpec::Rails::FeatureCheck.has_active_job?
 
     def test_email; end
     def email_with_args(arg1, arg2); end
+    def email_with_kwargs(record:, flag: false); end
+    def email_with_args_and_kwargs(arg1, record:); end
   end
 
   class DeliveryJobSubClass < ActionMailer::MailDeliveryJob
@@ -433,11 +435,59 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
         )
       end
 
+      it "matches keyword arguments" do
+        expect {
+          UnifiedMailer.email_with_kwargs(record: 1).deliver_later
+        }.to have_enqueued_mail(UnifiedMailer, :email_with_kwargs).with(record: 1)
+      end
+
+      it "fails when keyword arguments do not match" do
+        expect {
+          expect {
+            UnifiedMailer.email_with_kwargs(record: 1).deliver_later
+          }.to have_enqueued_mail(UnifiedMailer, :email_with_kwargs).with(record: 2)
+        }.to fail_with(/expected to enqueue UnifiedMailer.email_with_kwargs.*with \[\{record: 1\}\]/m)
+      end
+
+      it "matches positional and keyword arguments" do
+        expect {
+          UnifiedMailer.email_with_args_and_kwargs(1, record: 2).deliver_later
+        }.to have_enqueued_mail(UnifiedMailer, :email_with_args_and_kwargs).with(1, record: 2)
+      end
+
+      it "matches keyword arguments of a parameterized mailer as the last of args" do
+        expect {
+          UnifiedMailer.with('foo' => 'bar').email_with_args_and_kwargs(1, record: 2).deliver_later
+        }.to have_enqueued_mail(UnifiedMailer, :email_with_args_and_kwargs).with(
+          a_hash_including(params: { 'foo' => 'bar' }, args: [1, { record: 2 }])
+        )
+      end
+
+      it "fails if the keyword arguments do not match the mailer method's signature" do
+        expect {
+          expect {
+            UnifiedMailer.email_with_kwargs(other: 1).deliver_later
+          }.to have_enqueued_mail(UnifiedMailer, :email_with_kwargs).with(other: 1)
+        }.to fail_with(/Incorrect arguments passed to UnifiedMailer/)
+      end
+
+      it "passes signature verification for keyword arguments of a parameterized mailer" do
+        expect {
+          UnifiedMailer.with('foo' => 'bar').email_with_kwargs(record: 1).deliver_later
+        }.to have_enqueued_mail(UnifiedMailer, :email_with_kwargs)
+      end
+
       context "when delivered in bulk", skip: !ActionMailer.respond_to?(:deliver_all_later) do
         it "matches arguments of a non-parameterized mailer" do
           expect {
             ActionMailer.deliver_all_later(UnifiedMailer.email_with_args(1, 2))
           }.to have_enqueued_mail(UnifiedMailer, :email_with_args).with(1, 2)
+        end
+
+        it "matches keyword arguments of a non-parameterized mailer" do
+          expect {
+            ActionMailer.deliver_all_later(UnifiedMailer.email_with_args_and_kwargs(1, record: 2))
+          }.to have_enqueued_mail(UnifiedMailer, :email_with_args_and_kwargs).with(1, record: 2)
         end
 
         it "fails a negated expectation whose arguments match" do

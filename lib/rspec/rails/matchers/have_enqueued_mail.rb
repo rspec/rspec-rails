@@ -167,10 +167,16 @@ module RSpec
             original_hash = keywords.each_with_object({}) { |keyword, new_hash| new_hash[keyword.to_sym] = hash[keyword] }
 
             args + [original_hash]
-          elsif hash.key?(:args) && !hash[:params].nil?
-            args + [hash]
           elsif hash.key?(:args)
-            args + hash[:args]
+            # Since https://github.com/rails/rails/pull/60468 keyword arguments are passed
+            # as `kwargs:`; fold them back as the trailing Hash of args, as before.
+            mail_args = hash[:kwargs] ? hash[:args] + [hash[:kwargs]] : hash[:args]
+
+            if hash[:params].nil?
+              args + mail_args
+            else
+              args + [hash.except(:kwargs).merge(args: mail_args)]
+            end
           else
             args + [hash]
           end
