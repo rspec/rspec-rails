@@ -105,6 +105,12 @@ module RSpec
             true
           end
 
+          def does_not_match?(proc)
+            set_expected_number(:at_least, 1)
+
+            !matches?(proc)
+          end
+
         private
 
           def check(jobs)
@@ -297,12 +303,6 @@ module RSpec
 
             check(enqueued_jobs - original_enqueued_jobs)
           end
-
-          def does_not_match?(proc)
-            set_expected_number(:at_least, 1)
-
-            !matches?(proc)
-          end
         end
 
         # @private
@@ -313,12 +313,6 @@ module RSpec
           def matches?(job)
             @job = job
             check(queue_adapter.enqueued_jobs)
-          end
-
-          def does_not_match?(proc)
-            set_expected_number(:at_least, 1)
-
-            !matches?(proc)
           end
 
           def supports_block_expectations?

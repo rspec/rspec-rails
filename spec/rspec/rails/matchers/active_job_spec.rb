@@ -689,7 +689,16 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
     it "fails when negated and job is performed" do
       expect {
         expect { heavy_lifting_job.perform_later }.not_to have_performed_job
-      }.to fail_with(/expected not to perform exactly 1 jobs, but performed 1/)
+      }.to fail_with(/expected not to perform at least 1 jobs, but performed 1/)
+    end
+
+    it "fails when negated and multiple jobs are performed" do
+      expect {
+        expect {
+          heavy_lifting_job.perform_later
+          heavy_lifting_job.perform_later
+        }.not_to have_performed_job
+      }.to fail_with(/expected not to perform at least 1 jobs, but performed 2/)
     end
 
     it "passes with job name" do
@@ -891,6 +900,14 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
 
     it "passes when negated" do
       expect(heavy_lifting_job).not_to have_been_performed
+    end
+
+    it "fails when negated and multiple jobs are performed" do
+      heavy_lifting_job.perform_later
+      heavy_lifting_job.perform_later
+      expect {
+        expect(heavy_lifting_job).not_to have_been_performed
+      }.to fail_with(/expected not to perform at least 1 jobs, but performed 2/)
     end
 
     it "fails when job is not performed" do
