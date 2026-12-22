@@ -1,6 +1,11 @@
 ### Development
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.0...8-1-maintenance)
 
+Bug Fixes:
+
+* Apply the test executor when setting applies, and fall back to existing execution context /
+  current attributes behaviour. (Ngan Pham, rspec/rspec-rails#2935)
+
 ### 8.1.0 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.5...v8.1.0)
 
