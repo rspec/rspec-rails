@@ -15,6 +15,8 @@ Bug Fixes:
   (Saïd M., rspec/rspec-rails#2927)
 * Ensure templates are nullified in Rails 8.2 when added via a string view path.
   (Phil Pirozhkov, rspec/rspec-rails#2927)
+* Apply the test executor when setting applies, and fall back to existing execution context /
+  current attributes behaviour. (Ngan Pham, rspec/rspec-rails#2935)
 * Use `extra_params` from view specs as path parameters when generating URLs.
   (Alan Machado, rspec/rspec-rails#2949)
 
