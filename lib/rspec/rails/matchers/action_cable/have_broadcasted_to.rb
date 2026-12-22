@@ -92,6 +92,12 @@ module RSpec
             check(in_block_messages)
           end
 
+          def does_not_match?(proc)
+            set_expected_number(:at_least, 1)
+
+            !matches?(proc)
+          end
+
           def from_channel(channel)
             @channel = channel
             self
