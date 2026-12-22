@@ -70,6 +70,18 @@ RSpec.describe "send_email" do
     }.to raise_error(RSpec::Expectations::ExpectationNotMetError, "Expected not to send an email but it was sent.")
   end
 
+  it "fails for negated version when multiple matching emails were sent" do
+    expect {
+      expect { 2.times { mailer.test_email.deliver_now } }.to_not send_email(from: "from@example.com")
+    }.to raise_error(RSpec::Expectations::ExpectationNotMetError, "Expected not to send an email but it was sent.")
+  end
+
+  it "fails for negated version without criteria when multiple emails were sent" do
+    expect {
+      expect { 2.times { mailer.test_email.deliver_now } }.to_not send_email
+    }.to raise_error(RSpec::Expectations::ExpectationNotMetError, "Expected not to send an email but it was sent.")
+  end
+
   it "fails for multiple matches" do
     expect {
       expect { 2.times { mailer.test_email.deliver_now } }.to send_email(from: "from@example.com")
@@ -132,6 +144,12 @@ RSpec.describe "send_email" do
     it "fails with a clear message" do
       expect {
         expect { mailer.test_email.deliver_now }.to not_send_email(from: "from@example.com")
+      }.to raise_error(RSpec::Expectations::ExpectationNotMetError, "Expected not to send an email but it was sent.")
+    end
+
+    it "fails when multiple matching emails were sent" do
+      expect {
+        expect { 2.times { mailer.test_email.deliver_now } }.to not_send_email(from: "from@example.com")
       }.to raise_error(RSpec::Expectations::ExpectationNotMetError, "Expected not to send an email but it was sent.")
     end
 

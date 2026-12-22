@@ -34,6 +34,13 @@ module RSpec
         end
 
         # @api private
+        def does_not_match?(block)
+          define_matched_emails(block)
+
+          @matched_emails.none?
+        end
+
+        # @api private
         # @return [String]
         def failure_message
           result =
