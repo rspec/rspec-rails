@@ -95,10 +95,17 @@ RSpec.describe "have_broadcasted_to matchers", skip: !RSpec::Rails::FeatureCheck
       }.to raise_error(/expected to broadcast exactly 1 messages to stream, but broadcast 0/)
     end
 
-    it "fails when negated and message is sent" do
+    it "fails when negated and message(s) are sent" do
       expect {
         expect { broadcast('stream', 'one') }.not_to have_broadcasted_to('stream')
-      }.to raise_error(/expected not to broadcast exactly 1 messages to stream, but broadcast 1/)
+      }.to raise_error(/expected not to broadcast any messages to stream, but broadcast 1/)
+
+      expect {
+        expect {
+          broadcast('stream', 'one')
+          broadcast('stream', 'two')
+        }.not_to have_broadcasted_to('stream')
+      }.to raise_error(/expected not to broadcast any messages to stream, but broadcast 2/)
     end
 
     it "passes with multiple streams" do

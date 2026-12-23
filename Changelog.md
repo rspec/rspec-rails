@@ -29,6 +29,9 @@ Bug Fixes:
   (Kaitlyn Tierney, rspec/rspec-rails#2897)
 * Expand `file_fixture_path` so the value is absolute, matching the behaviour of Rails.
   (Hammad Khan, rspec/rspec-rails#2682)
+* Fix `have_broadcasted_to` passing when negated and multiple messages are sent.
+  (Basil K Aji, rspec/rspec-rails#2960)
+* Fix error message for negated broadcast matchers. (Jon Rowe, rspec/rspec-rails#2960)
 * Fix `have_performed_job` and `have_been_peformed` passing when negated but
   multple jobs runs. (Basil K Aji, rspec/rspec-rails#2961)
 * Fix error message for negated job matchers. (Jon Rowe, rspec/rspec-rails#2961)

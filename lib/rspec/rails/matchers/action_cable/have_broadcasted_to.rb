@@ -67,7 +67,7 @@ module RSpec
           end
 
           def failure_message_when_negated
-            "expected not to broadcast #{base_message}"
+            "expected not to broadcast #{base_message("any")}"
           end
 
           def message_expectation_modifier
@@ -90,6 +90,12 @@ module RSpec
             in_block_messages = pubsub_adapter.broadcasts(stream).drop(original_sent_messages_count)
 
             check(in_block_messages)
+          end
+
+          def does_not_match?(proc)
+            set_expected_number(:at_least, 1)
+
+            !matches?(proc)
           end
 
           def from_channel(channel)
@@ -144,14 +150,16 @@ module RSpec
               end
           end
 
-          def base_description
-            "#{message_expectation_modifier} #{@expected_number} messages to #{stream}".tap do |msg|
+          def base_description(preamble = nil)
+            preamble ||= "#{message_expectation_modifier} #{@expected_number}"
+
+            "#{preamble} messages to #{stream}".tap do |msg|
               msg << " with #{data_description(@data)}" unless @data.nil?
             end
           end
 
-          def base_message
-            "#{base_description}, but broadcast #{@matching_msgs_count}"
+          def base_message(preamble = nil)
+            "#{base_description(preamble)}, but broadcast #{@matching_msgs_count}"
           end
 
           def data_description(data)
