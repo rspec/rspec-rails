@@ -186,7 +186,7 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
     it "fails when negated and job is enqueued" do
       expect {
         expect { heavy_lifting_job.perform_later }.not_to have_enqueued_job
-      }.to fail_with(/expected not to enqueue at least 1 jobs, but enqueued 1/)
+      }.to fail_with(/expected not to enqueue any jobs, but enqueued 1/)
     end
 
     it "fails when negated and several jobs enqueued" do
@@ -195,7 +195,7 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
           heavy_lifting_job.perform_later
           heavy_lifting_job.perform_later
         }.not_to have_enqueued_job
-      }.to fail_with(/expected not to enqueue at least 1 jobs, but enqueued 2/)
+      }.to fail_with(/expected not to enqueue any jobs, but enqueued 2/)
     end
 
     it "passes with job name" do
@@ -618,7 +618,7 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
       heavy_lifting_job.perform_later
       expect {
         expect(heavy_lifting_job).not_to have_been_enqueued
-      }.to fail_with(/expected not to enqueue at least 1 jobs, but enqueued 2/)
+      }.to fail_with(/expected not to enqueue any jobs, but enqueued 2/)
     end
 
     it "accepts composable matchers as an at date" do
@@ -686,19 +686,17 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
       }.to fail_with(/expected to perform exactly 1 jobs, but performed 0/)
     end
 
-    it "fails when negated and job is performed" do
+    it "fails when negated and job(s) are performed" do
       expect {
         expect { heavy_lifting_job.perform_later }.not_to have_performed_job
-      }.to fail_with(/expected not to perform at least 1 jobs, but performed 1/)
-    end
+      }.to fail_with(/expected not to perform any jobs, but performed 1/)
 
-    it "fails when negated and multiple jobs are performed" do
       expect {
         expect {
           heavy_lifting_job.perform_later
           heavy_lifting_job.perform_later
         }.not_to have_performed_job
-      }.to fail_with(/expected not to perform at least 1 jobs, but performed 2/)
+      }.to fail_with(/expected not to perform any jobs, but performed 2/)
     end
 
     it "passes with job name" do
@@ -907,7 +905,7 @@ RSpec.describe "ActiveJob matchers", skip: !RSpec::Rails::FeatureCheck.has_activ
       heavy_lifting_job.perform_later
       expect {
         expect(heavy_lifting_job).not_to have_been_performed
-      }.to fail_with(/expected not to perform at least 1 jobs, but performed 2/)
+      }.to fail_with(/expected not to perform any jobs, but performed 2/)
     end
 
     it "fails when job is not performed" do

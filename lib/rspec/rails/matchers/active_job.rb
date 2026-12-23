@@ -90,7 +90,7 @@ module RSpec
           end
 
           def failure_message_when_negated
-            "expected not to #{self.class::FAILURE_MESSAGE_EXPECTATION_ACTION} #{base_message}"
+            "expected not to #{self.class::FAILURE_MESSAGE_EXPECTATION_ACTION} #{base_message("any")}"
           end
 
           def message_expectation_modifier
@@ -138,8 +138,8 @@ module RSpec
             end
           end
 
-          def base_message
-            "#{message_expectation_modifier} #{@expected_number} jobs,".tap do |msg|
+          def base_message(preamble = "#{message_expectation_modifier} #{@expected_number}")
+            "#{preamble} jobs,".tap do |msg|
               msg << " with #{@args}," if @args.any?
               msg << " on queue #{@queue}," if @queue
               msg << " at #{@at.inspect}," if @at
