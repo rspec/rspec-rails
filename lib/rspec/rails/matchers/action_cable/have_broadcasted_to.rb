@@ -67,7 +67,7 @@ module RSpec
           end
 
           def failure_message_when_negated
-            "expected not to broadcast #{base_message}"
+            "expected not to broadcast #{base_message("any")}"
           end
 
           def message_expectation_modifier
@@ -150,14 +150,16 @@ module RSpec
               end
           end
 
-          def base_description
-            "#{message_expectation_modifier} #{@expected_number} messages to #{stream}".tap do |msg|
+          def base_description(preamble = nil)
+            preamble ||= "#{message_expectation_modifier} #{@expected_number}"
+
+            "#{preamble} messages to #{stream}".tap do |msg|
               msg << " with #{data_description(@data)}" unless @data.nil?
             end
           end
 
-          def base_message
-            "#{base_description}, but broadcast #{@matching_msgs_count}"
+          def base_message(preamble = nil)
+            "#{base_description(preamble)}, but broadcast #{@matching_msgs_count}"
           end
 
           def data_description(data)
