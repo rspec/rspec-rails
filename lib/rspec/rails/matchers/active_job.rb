@@ -90,7 +90,7 @@ module RSpec
           end
 
           def failure_message_when_negated
-            "expected not to #{self.class::FAILURE_MESSAGE_EXPECTATION_ACTION} #{base_message}"
+            "expected not to #{self.class::FAILURE_MESSAGE_EXPECTATION_ACTION} #{base_message("any")}"
           end
 
           def message_expectation_modifier
@@ -103,6 +103,12 @@ module RSpec
 
           def supports_block_expectations?
             true
+          end
+
+          def does_not_match?(proc)
+            set_expected_number(:at_least, 1)
+
+            !matches?(proc)
           end
 
         private
@@ -132,8 +138,8 @@ module RSpec
             end
           end
 
-          def base_message
-            "#{message_expectation_modifier} #{@expected_number} jobs,".tap do |msg|
+          def base_message(preamble = "#{message_expectation_modifier} #{@expected_number}")
+            "#{preamble} jobs,".tap do |msg|
               msg << " with #{@args}," if @args.any?
               msg << " on queue #{@queue}," if @queue
               msg << " at #{@at.inspect}," if @at
@@ -297,12 +303,6 @@ module RSpec
 
             check(enqueued_jobs - original_enqueued_jobs)
           end
-
-          def does_not_match?(proc)
-            set_expected_number(:at_least, 1)
-
-            !matches?(proc)
-          end
         end
 
         # @private
@@ -313,12 +313,6 @@ module RSpec
           def matches?(job)
             @job = job
             check(queue_adapter.enqueued_jobs)
-          end
-
-          def does_not_match?(proc)
-            set_expected_number(:at_least, 1)
-
-            !matches?(proc)
           end
 
           def supports_block_expectations?
