@@ -1,5 +1,5 @@
 ### Development
-[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.0...main)
+[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.1...main)
 
 Enhancements:
 
@@ -10,6 +10,9 @@ Enhancements:
   than enumerating every spec file in `spec/`. (Connor Shea, rspec/rspec-rails#2914)
 * Add file_fixture_upload alias to fixture_file_upload following how Rails
   does this. (Alex Robbin, rspec/rspec-rails#2945)
+
+### 8.1.1 / 2026-12-23
+[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.0...v8.1.1)
 
 Bug Fixes:
 
