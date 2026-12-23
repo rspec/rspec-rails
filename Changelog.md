@@ -1,5 +1,8 @@
 ### Development
-[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.0...8-1-maintenance)
+[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.1...8-1-maintenance)
+
+### 8.1.1 / 2026-12-23
+[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.0...v8.1.1)
 
 Bug Fixes:
 
