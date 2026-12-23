@@ -6,6 +6,8 @@ Enhancements:
 * Officially support Rails 8.2.
 * Support `routes` in helper specs, e.g. to use a Rails engine's routes.
   (robin11030o, rspec/rspec-rails#2952)
+* Speed up the `rails stats` initializer by discovering the spec subdirectories directly, rather
+  than enumerating every spec file in `spec/`. (Connor Shea, rspec/rspec-rails#2914)
 
 Bug Fixes:
 
@@ -42,6 +44,7 @@ Bug Fixes:
 
 ### 8.0.5 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.4...v8.0.5)
+
 
 Bug Fixes:
 
