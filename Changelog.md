@@ -19,6 +19,8 @@ Bug Fixes:
   current attributes behaviour. (Ngan Pham, rspec/rspec-rails#2935)
 * Use `extra_params` from view specs as path parameters when generating URLs.
   (Alan Machado, rspec/rspec-rails#2949)
+* Fix the `send_email` matcher passing when negated if you sent multiple emails.
+  (Sonal Sachdev, rspec/rspec-rails#2959)
 
 ### 8.1.0 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.5...v8.1.0)
