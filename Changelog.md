@@ -11,6 +11,8 @@ Bug Fixes:
   (Sonal Sachdev, rspec/rspec-rails#2959)
 * Prevent `view_paths` being wiped when a config hook skips an example.
   (Kaitlyn Tierney, rspec/rspec-rails#2897)
+* Expand `file_fixture_path` so the value is absolute, matching the behaviour of Rails.
+  (Hammad Khan, rspec/rspec-rails#2682)
 
 ### 8.1.0 / 2026-11-06
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.0.5...v8.1.0)
