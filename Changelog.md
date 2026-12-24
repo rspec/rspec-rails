@@ -13,6 +13,13 @@ Enhancements:
 * Lazily load `ActionView::TestCase` so that helpers are not pulled in unnecessarily.
   (Ngan Pham, rspec/rspec-rails#2962)
 
+### 8.1.2 / 2026-12-24
+[Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.1...v8.1.2)
+
+Bug Fixes:
+
+* Handle the use of `Pathname` values with `file_fixture_path`. (Jon Rowe, rspec/rspec-rails#2964)
+
 ### 8.1.1 / 2026-12-23
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.0...v8.1.1)
 
