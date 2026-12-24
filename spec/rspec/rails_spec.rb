@@ -49,4 +49,17 @@ RSpec.describe "RSpec::Rails" do
     end
     expect(warnings).to be_well_formed
   end
+
+  it "does not load `ActionView::TestCase` until a spec needs it", :slow do
+    script = <<~RUBY
+      require 'rails/all'
+      class LazyLoadingApp < Rails::Application; end
+      require 'rspec/rails'
+
+      abort "ActionView::TestCase is loaded" unless ActionView.autoload?(:TestCase)
+    RUBY
+
+    _stdout, stderr, status = run_ruby_with_current_load_path(script)
+    expect(status.exitstatus).to eq(0), stderr
+  end
 end

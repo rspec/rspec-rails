@@ -6,9 +6,18 @@ module RSpec
     # Container module for helper specs.
     module HelperExampleGroup
       extend ActiveSupport::Concern
-      include RSpec::Rails::RailsExampleGroup
-      include ActionView::TestCase::Behavior
       include RSpec::Rails::ViewAssigns
+
+      # @private
+      def self.append_features(base)
+        # `Behavior` calls `setup` when it is included, so add `setup` first.
+        base.include RSpec::Rails::RailsExampleGroup
+
+        # Loading `ActionView::TestCase` defines a controller, which by default
+        # loads every helper in the app. Wait until a helper spec needs it.
+        base.include ActionView::TestCase::Behavior
+        super
+      end
 
       # Class-level DSL for helper specs.
       module ClassMethods
