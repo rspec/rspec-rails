@@ -113,7 +113,7 @@ module RSpec
         end
 
         def yield_mail_args(block)
-          proc { |*job_args| block.call(*(job_args - base_mailer_args)) }
+          proc { |*job_args| block.call(*job_args.drop(3)) }
         end
 
         def check_active_job_adapter
@@ -184,7 +184,7 @@ module RSpec
 
         def extract_args_without_parameterized_params(job)
           args = deserialize_arguments(job)
-          mailer_args = args - base_mailer_args
+          mailer_args = args.drop(3)
 
           if mailer_args.last.is_a?(Hash) && mailer_args.last.key?(:args)
             mailer_args = args.last[:args]

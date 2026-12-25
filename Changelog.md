@@ -13,6 +13,10 @@ Enhancements:
 * Lazily load `ActionView::TestCase` so that helpers are not pulled in unnecessarily.
   (Ngan Pham, rspec/rspec-rails#2962)
 
+Bug Fixes:
+* Fix have_enqueued_mail when argument value matches the mailer method name.
+  (Phil Pirozhkov, rspec/rspec-rails#2966)
+
 ### 8.1.2 / 2026-12-24
 [Full Changelog](https://github.com/rspec/rspec-rails/compare/v8.1.1...v8.1.2)
 
