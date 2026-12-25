@@ -7,17 +7,10 @@ module RSpec
         include RSpec::Rails::SetupAndTeardownAdapter
         include RSpec::Rails::MinitestLifecycleAdapter
         include RSpec::Rails::MinitestAssertionAdapter
-        include ActiveRecord::TestFixtures
-
-        # @private prevent ActiveSupport::TestFixtures to start a DB transaction.
-        # Monkey patched to avoid collisions with 'let(:name)' since Rails 6.1
-        def run_in_transaction?
-          current_example_name = (RSpec.current_example && RSpec.current_example.metadata[:description])
-          use_transactional_tests && !self.class.uses_transaction?(current_example_name)
-        end
 
         included do
           if RSpec.configuration.use_active_record?
+            include ActiveRecord::TestFixtures
             include Fixtures
 
             self.fixture_paths = RSpec.configuration.fixture_paths
@@ -31,6 +24,13 @@ module RSpec
 
         module Fixtures
           extend ActiveSupport::Concern
+
+          # @private prevent ActiveSupport::TestFixtures to start a DB transaction.
+          # Monkey patched to avoid collisions with 'let(:name)' since Rails 6.1
+          def run_in_transaction?
+            current_example_name = (RSpec.current_example && RSpec.current_example.metadata[:description])
+            use_transactional_tests && !self.class.uses_transaction?(current_example_name)
+          end
 
           class_methods do
             def fixtures(*args)
