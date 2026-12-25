@@ -262,6 +262,12 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
         }.to fail_with(/Incorrect arguments passed to TestMailer: Wrong number of arguments/)
       end
 
+      it "passes if an argument is equal to the mailer or the mailer method name" do
+        expect {
+          TestMailer.email_with_args('TestMailer', 'email_with_args').deliver_later
+        }.to have_enqueued_mail(TestMailer, :email_with_args).with('TestMailer', 'email_with_args')
+      end
+
       context "with partial double verification disabled" do
         before do
           RSpec::Mocks.configuration.verify_partial_doubles = false
@@ -385,6 +391,15 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
       }.to have_enqueued_mail(TestMailer, :email_with_args).with { |first_arg, second_arg|
         expect(first_arg).to eq("asdf")
         expect(second_arg).to eq("zxcv")
+      }
+    end
+
+    it "passes an argument equal to the mailer method name to with block" do
+      expect {
+        TestMailer.email_with_args('email_with_args', 2).deliver_later
+      }.to have_enqueued_mail(TestMailer, :email_with_args).with { |arg1, arg2|
+        expect(arg1).to eq('email_with_args')
+        expect(arg2).to eq(2)
       }
     end
 
