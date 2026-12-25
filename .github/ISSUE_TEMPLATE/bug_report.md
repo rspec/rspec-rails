@@ -7,7 +7,15 @@ assignees: ''
 
 ---
 
-<!--
+<!---
+Thank you for contributing to RSpec!
+
+We ask that you have read https://github.com/rspec/rspec/main/CONTRIBUTING.md, that you follow our
+code of conduct (in https://github.com/rspec/rspec/main/CODE_OF_CONDUCT.md), our llm usage policy
+(in https://github.com/rspec/rspec/main/LLM_USAGE_POLICY.md) and that you please search for
+existing issues before reporting new ones.
+
+Note, the former documentation site Relish no longer exists, please use https://rspec.info/documentation.
 
 Below are a few steps it'd be super if you could follow.
 If you can't do all of these, don't worry, but if you can it'll help us
