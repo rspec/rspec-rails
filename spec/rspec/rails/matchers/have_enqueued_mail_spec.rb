@@ -123,6 +123,12 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
       }.to fail_with(/expected to enqueue TestMailer exactly 1 time but enqueued 0/)
     end
 
+    it "matches the deliver_later! delivery method" do
+      expect {
+        UnifiedMailer.test_email.deliver_later!
+      }.to have_enqueued_mail(UnifiedMailer, :test_email)
+    end
+
     it "counts only emails enqueued in the block" do
       TestMailer.test_email.deliver_later
 
@@ -513,6 +519,12 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
           }.to have_enqueued_mail(UnifiedMailer, :email_with_args).with(
             a_hash_including(params: { 'foo' => 'bar' }, args: [1, 2])
           )
+        end
+
+        it "matches mail enqueued with deliver_all_later!" do
+          expect {
+            ActionMailer.deliver_all_later!(UnifiedMailer.test_email)
+          }.to have_enqueued_mail(UnifiedMailer, :test_email)
         end
       end
 

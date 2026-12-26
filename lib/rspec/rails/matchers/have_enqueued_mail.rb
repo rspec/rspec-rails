@@ -13,8 +13,6 @@ module RSpec
       # @private
       # @see RSpec::Rails::Matchers#have_enqueued_mail
       class HaveEnqueuedMail < ActiveJob::HaveEnqueuedJob
-        MAILER_JOB_METHOD = 'deliver_now'.freeze
-
         include RSpec::Mocks::ArgumentMatchers
 
         def initialize(mailer_class, method_name)
@@ -79,9 +77,9 @@ module RSpec
         def arguments_match?(job)
           @args =
             if @mail_args.any?
-              base_mailer_args + @mail_args
+              [mailer_class_name, @method_name.to_s, anything, *@mail_args]
             elsif @mailer_class && @method_name
-              base_mailer_args + [any_args]
+              [mailer_class_name, @method_name.to_s, any_args]
             elsif @mailer_class
               [mailer_class_name, any_args]
             else
@@ -109,11 +107,11 @@ module RSpec
         end
 
         def base_mailer_args
-          [mailer_class_name, @method_name.to_s, MAILER_JOB_METHOD]
+          [mailer_class_name, @method_name.to_s]
         end
 
         def yield_mail_args(block)
-          proc { |*job_args| block.call(*(job_args - base_mailer_args)) }
+          proc { |*job_args| block.call(*(job_args - base_mailer_args).drop(1)) }
         end
 
         def check_active_job_adapter
@@ -184,7 +182,7 @@ module RSpec
 
         def extract_args_without_parameterized_params(job)
           args = deserialize_arguments(job)
-          mailer_args = args - base_mailer_args
+          mailer_args = (args - base_mailer_args).drop(1)
 
           if mailer_args.last.is_a?(Hash) && mailer_args.last.key?(:args)
             mailer_args = args.last[:args]
