@@ -12,6 +12,7 @@ if RSpec::Rails::FeatureCheck.has_active_job?
 
   class TestMailer < ActionMailer::Base
     def test_email; end
+    def reminder(message); end
     def email_with_args(arg1, arg2); end
     def email_with_optional_args(required_arg, optional_arg = nil); end
   end
@@ -251,6 +252,12 @@ RSpec.describe "HaveEnqueuedMail matchers", skip: !RSpec::Rails::FeatureCheck.ha
       expect {
         TestMailer.email_with_args(1, 2).deliver_later
       }.not_to have_enqueued_mail(TestMailer, :email_with_args).with(3, 4)
+    end
+
+    it "matches an argument that is the same as the mailer method name" do
+      expect {
+        TestMailer.reminder("reminder").deliver_later
+      }.to have_enqueued_mail(TestMailer, :reminder).with("reminder")
     end
 
     describe "verifying the arguments passed match the mailer's signature" do
