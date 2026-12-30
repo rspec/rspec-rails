@@ -18,6 +18,51 @@ RSpec.describe RSpec::Rails::MinitestLifecycleAdapter, :with_isolated_config do
     ])
   end
 
+  it "invokes after_teardown when an inner around hook raises" do
+    invocations = []
+    example_group = RSpec::Core::ExampleGroup.describe("MinitestHooks") do
+      include RSpec::Rails::MinitestLifecycleAdapter
+
+      define_method(:after_teardown) { invocations << :after_teardown }
+      around { raise "from around" }
+    end
+
+    example_group.example("foo") { invocations << :example }
+    example_group.run(NullObject.new)
+
+    expect(invocations).to eq([:after_teardown])
+  end
+
+  it "invokes after_teardown when an inner around hook skips the example" do
+    invocations = []
+    example_group = RSpec::Core::ExampleGroup.describe("MinitestHooks") do
+      include RSpec::Rails::MinitestLifecycleAdapter
+
+      define_method(:after_teardown) { invocations << :after_teardown }
+      around { skip "from around" }
+    end
+
+    example_group.example("foo") { invocations << :example }
+    example_group.run(NullObject.new)
+
+    expect(invocations).to eq([:after_teardown])
+  end
+
+  it "invokes after_teardown when before_setup raises" do
+    invocations = []
+    example_group = RSpec::Core::ExampleGroup.describe("MinitestHooks") do
+      include RSpec::Rails::MinitestLifecycleAdapter
+
+      define_method(:before_setup) { raise "from before_setup" }
+      define_method(:after_teardown) { invocations << :after_teardown }
+    end
+
+    example_group.example("foo") { invocations << :example }
+    example_group.run(NullObject.new)
+
+    expect(invocations).to eq([:after_teardown])
+  end
+
   it "allows let variables named 'send'" do
     run_result = ::RSpec::Core::ExampleGroup.describe do
       let(:send) { "WHAT" }

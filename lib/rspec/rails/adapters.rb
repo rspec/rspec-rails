@@ -73,6 +73,7 @@ module RSpec
         group.around do |example|
           before_setup
           example.run
+        ensure
           after_teardown
         end
       end

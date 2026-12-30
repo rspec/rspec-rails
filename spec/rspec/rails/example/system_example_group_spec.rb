@@ -185,6 +185,20 @@ module RSpec::Rails
         expect(calls_in_order).to eq([:after_hook, :append_after_hook, :around_hook_after_example, :reset_sessions!])
       end
 
+      it 'calls Capybara.reset_sessions (TestUnit after_teardown) when an inner around hook raises' do
+        allow(Capybara).to receive(:reset_sessions!)
+
+        group = RSpec::Core::ExampleGroup.describe do
+          include SystemExampleGroup
+
+          around { raise 'from around' }
+        end
+        example = group.it('works') { }
+        group.run
+
+        expect(Capybara).to have_received(:reset_sessions!)
+        expect(example.execution_result.exception).to have_attributes(message: 'from around')
+      end
     end
   end
 end

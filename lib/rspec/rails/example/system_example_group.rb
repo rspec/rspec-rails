@@ -167,6 +167,7 @@ module RSpec
 
         around do |example|
           example.run
+        ensure
           original_after_teardown.bind(self).call
         end
       end
